@@ -27,6 +27,22 @@ Per simulare un ambiente reale senza rischi e in modo 100% riproducibile, ho uti
 
 ## 🏗️ Setup dell'Infrastruttura con Docker
 
+Clona il repository, crea la cartella per le catture e avvia l'infrastruttura (requisiti: **Docker** e **Docker Compose**):
+
+```bash
+git clone https://github.com
+cd analisi-rete-aziendale
+mkdir -p captures
+docker compose up -d --build
+docker compose ps
+docker exec -it corp-soc-pc bash
+```
+
+**Spiegazione dei flag:**
+* **`-d`** (`docker compose up`): avvia i container in background (*detached mode*).
+* **`--build`** (`docker compose up`): compila l'immagine della workstation `corp-soc-pc` con `nmap`, `tcpdump` e `tshark` prima dell'avvio.
+* **`-i -t`** (`docker exec`): apre una sessione terminale interattiva (`STDIN` + `TTY`) all'interno del container selezionato.
+
 Avvio dei container e verifica dello stato operativo della rete simulata:
 
 ```bash
