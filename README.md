@@ -32,7 +32,7 @@ Per simulare un ambiente reale senza rischi e in modo 100% riproducibile, ho uti
 Clona il repository, crea la cartella per le catture e avvia l'infrastruttura (requisiti: **Docker** e **Docker Compose**):
 
 ```bash
-git clone https://://github.com
+git clone git@github.com:michelabs01/analisi-rete-aziendale.git
 cd analisi-rete-aziendale
 mkdir -p captures
 docker compose up -d --build
