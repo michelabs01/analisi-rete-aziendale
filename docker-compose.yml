@@ -1,0 +1,36 @@
+services:
+  web-corp:
+    image: nginx:alpine
+    container_name: corp-web
+    networks:
+      corp_net:
+        ipv4_address: 172.28.0.10
+
+  legacy-app:
+    image: alpine:latest
+    container_name: corp-legacy
+    command: sh -c "apk add --no-cache socat && socat TCP-LISTEN:8080,fork EXEC:'echo HTTP/1.1 200 OK\r\n\r\nInternal-API-v1.2' & socat TCP-LISTEN:2222,fork EXEC:'echo SSH-2.0-OpenSSH_7.4_Legacy' & wait"
+    networks:
+      corp_net:
+        ipv4_address: 172.28.0.20
+
+  sec-workstation:
+    build:
+      context: .
+      dockerfile: Dockerfile.workstation
+    container_name: corp-soc-pc
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    volumes:
+      - ./captures:/lab/captures
+    networks:
+      corp_net:
+        ipv4_address: 172.28.0.100
+
+networks:
+  corp_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
