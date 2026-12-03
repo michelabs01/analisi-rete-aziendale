@@ -1,6 +1,6 @@
 # 🌐 Analisi e Diagnostica di Rete in Ambiente Enterprise
 
-![Docker](https://shields.io)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Nmap](https://img.shields.io/badge/Nmap-Network_Discovery-009688?style=for-the-badge&logo=kalilinux&logoColor=white) ![Tcpdump](https://img.shields.io/badge/Tcpdump-Packet_Capture-FF6F00?style=for-the-badge&logo=linux&logoColor=white) ![Tshark](https://img.shields.io/badge/Tshark-Traffic_Analysis-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
 ![Nmap](https://shields.io)
 ![Tcpdump](https://shields.io)
 ![Tshark](https://shields.io)
