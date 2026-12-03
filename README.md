@@ -27,6 +27,8 @@ Per simulare un ambiente reale senza rischi e in modo 100% riproducibile, ho uti
 
 ## 🏗️ Setup dell'Infrastruttura con Docker
 
+### 🚀 Quick Start — Come riprodurre il laboratorio
+
 Clona il repository, crea la cartella per le catture e avvia l'infrastruttura (requisiti: **Docker** e **Docker Compose**):
 
 ```bash
